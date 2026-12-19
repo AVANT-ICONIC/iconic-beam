@@ -67,12 +67,17 @@
         .node-label {
             text-shadow: 0 0 10px var(--primary-color);
         }
+
+        /* Single column under 480px: two columns overflow at 390px */
+        @media (max-width: 480px) {
+            #grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body class="bg-[#050505] text-white min-h-screen flex flex-col items-center justify-center p-8 font-sans">
     
     <header class="mb-12 text-center">
-        <h1 class="text-5xl font-black mb-3 tracking-tighter italic bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-600 uppercase">
+        <h1 class="text-[clamp(1.75rem,8vw,3rem)] font-black mb-3 tracking-tighter italic bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-600 uppercase">
             ICONIC BEAM
         </h1>
         <p class="text-gray-500 font-mono text-sm tracking-widest">VARIED BEAM COUNT • DYNAMIC VELOCITY • GPU OPTIMIZED</p>

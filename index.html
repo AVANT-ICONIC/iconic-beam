@@ -64,6 +64,13 @@
             z-index: 10;
         }
 
+        @media (max-width: 479px) {
+            body { justify-content: flex-start; }
+            header { max-width: 100%; }
+            header h1 { font-size: clamp(2rem, 10vw, 3rem); }
+            #grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
         .node-label {
             text-shadow: 0 0 10px var(--primary-color);
         }

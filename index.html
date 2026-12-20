@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ICONIC BEAM</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @property --angle {
             syntax: '<angle>';
@@ -67,18 +66,39 @@
         .node-label {
             text-shadow: 0 0 10px var(--primary-color);
         }
+
+        /* Grid layout overrides */
+        #grid {
+            display: grid;
+            gap: 32px;
+            width: 100%;
+        }
+
+        @media (min-width: 640px) {
+            #grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            #grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
     </style>
 </head>
-<body class="bg-[#050505] text-white min-h-screen flex flex-col items-center justify-center p-8 font-sans">
-    
-    <header class="mb-12 text-center">
-        <h1 class="text-5xl font-black mb-3 tracking-tighter italic bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-600 uppercase">
+<body style="background-color: #050505; color: white; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; font-family: system-ui, -apple-system, sans-serif">
+
+    <header style="margin-bottom: 3rem; text-align: center">
+        <h1 style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem; letter-spacing: -0.05em; font-style: italic; -webkit-background-clip: text; color: transparent; background: linear-gradient(to bottom right, white, #666666); text-transform: uppercase">
             ICONIC BEAM
         </h1>
-        <p class="text-gray-500 font-mono text-sm tracking-widest">VARIED BEAM COUNT • DYNAMIC VELOCITY • GPU OPTIMIZED</p>
+        <p style="color: #6b7280; font-family: monospace; font-size: 0.875rem; letter-spacing: 0.2em">
+            VARIED BEAM COUNT • DYNAMIC VELOCITY • GPU OPTIMIZED
+        </p>
     </header>
 
-    <div id="grid" class="w-full max-w-6xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8">
+    <div id="grid" style="width: 100%; display: grid; gap: 32px; max-width: 1152px; margin: 0 auto">
         <!-- JS will populate unique nodes here -->
     </div>
 
@@ -177,7 +197,6 @@
                 grad: '#84cc16 0%, transparent 15%, #22c55e 50%, transparent 65%, #d9f99d 85%, #84cc16 100%' 
             }
         ];
-
         variants.forEach((v, i) => {
             const card = document.createElement('div');
             card.className = 'beam-container group';
@@ -190,16 +209,16 @@
             card.style.setProperty('--gradient-map', v.grad);
             
             card.innerHTML = `
-                <div class="flex flex-col items-center pointer-events-none">
-                    <span class="text-[9px] uppercase tracking-[0.3em] text-gray-600 mb-1 font-bold">Node</span>
-                    <span class="text-xs font-mono font-black node-label transition-all group-hover:tracking-widest" style="--primary-color: ${v.color}">${v.name}</span>
+                <div style="display: flex; flex-direction: column; align-items: center; pointer-events: none;">
+                    <span style="font-size: 9px; text-transform: uppercase; letter-spacing: 0.3em; color: #4b5563; margin-bottom: 0.25rem; font-weight: 900;">Node</span>
+                    <span style="font-size: 0.75rem; font-family: monospace; font-weight: 900; --primary-color: ${v.color}; color: var(--primary-color);;">${v.name}</span>
                 </div>
             `;
             grid.appendChild(card);
         });
     </script>
 
-    <footer class="mt-20 flex gap-8 text-[10px] text-gray-700 tracking-[0.3em] uppercase font-bold">
+    <footer style="margin-top: 5rem; display: flex; gap: 2rem; font-size: 10px; color: #4b5568; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 900">
         <span>by AVANT-ICONIC</span>
     </footer>
 
